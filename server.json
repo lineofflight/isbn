@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lineofflight/isbn",
+  "title": "isbn.io",
+  "description": "Look up any ISBN: checked and hyphenated by Agency ranges, reconciled from open catalogues with provenance, and linked to Near Fine.",
+  "version": "1.0.0",
+  "websiteUrl": "https://isbn.io",
+  "repository": {
+    "url": "https://github.com/lineofflight/isbn",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://isbn.io/mcp"
+    }
+  ]
+}
