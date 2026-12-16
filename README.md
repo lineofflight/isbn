@@ -1,60 +1,46 @@
 # isbn.io
 
-A free, keyless lookup for any ISBN: hyphenated and checked by the International ISBN Agency's current ranges, joined to open bibliographic records across national and union catalogues, with per-field provenance, citations, barcodes, and links to libraries and [Near Fine](https://nearfine.com) for copies.
+An open ISBN database, built from national, university and bibliographic catalogues worldwide. Every ISBN is checked and hyphenated by the International ISBN Agency's current ranges, joined to reconciled records with per-field provenance, confidence scores, citations and barcodes.
 
-This repository holds the public documentation, MCP configuration, and issue tracker for [isbn.io](https://isbn.io).
+This repository holds the public documentation, MCP configuration (`server.json`) and issue tracker for [isbn.io](https://isbn.io).
 
 - [isbn.io](https://isbn.io)
-- [About and API](https://isbn.io/about)
-- [MCP server](https://isbn.io/about#mcp) (`https://isbn.io/mcp`)
+- [API](https://isbn.io/api) ([OpenAPI](https://isbn.io/openapi.json))
+- [MCP server](https://isbn.io/docs/mcp) (`https://isbn.io/mcp`)
+- [Data and sources](https://isbn.io/data)
+- [Stats](https://isbn.io/stats)
+- [Guides](https://isbn.io/guides)
+- [Pricing](https://isbn.io/pricing)
 - [llms.txt](https://isbn.io/llms.txt)
 
 ## API
 
-No key, no sign-up. JSON allows any origin (CORS) and is cached for a day. Requests are rate-limited by address.
+Single-ISBN lookups need no key or sign-up. JSON responses allow any origin (CORS), are cached for a day, and include the International ISBN Agency range check, hyphens, group, inferred registrant publisher, reconciled edition, work, identifiers and per-field provenance.
 
-- `GET https://isbn.io/<isbn13>.json`: decoded ISBN, group, inferred registrant, reconciled edition, work, identifiers, and links ([example](https://isbn.io/9780141439518.json)).
-- `GET https://isbn.io/<isbn13>.json?claims=1`: includes the public claims behind the edition ([example](https://isbn.io/9780141439518.json?claims=1)).
-- `GET https://isbn.io/lookup?isbn=a,b,c`: batch lookup of up to 100 ISBNs in one JSON array.
+- `GET https://isbn.io/<isbn13>.json`: full JSON record ([example](https://isbn.io/9781567921236.json)).
+- `GET https://isbn.io/<isbn13>.json?claims=1`: includes every public source claim behind the edition ([example](https://isbn.io/9781567921236.json?claims=1)).
+- `GET https://isbn.io/lookup?isbn=a,b,c`: batch lookup with an API key (Pro, Bulk or free Research).
 - `GET https://isbn.io/<isbn13>.bib` and `.ris`: BibTeX and RIS citations.
 - `GET https://isbn.io/<isbn13>.svg`: Bookland EAN-13 barcode as SVG.
 
 Any ISBN-10 or hyphenated ISBN redirects (301) to `/<isbn13>`.
 
 ```bash
-curl -s https://isbn.io/9780141439518.json
+curl -s https://isbn.io/9781567921236.json
 ```
+
+See the [API documentation](https://isbn.io/api) for rate limits, batch keys and response schemas.
 
 ## MCP server
 
-isbn.io runs a stateless Streamable HTTP MCP server at `https://isbn.io/mcp`. It needs no account or API key and exposes one read-only tool, `lookup_isbn`, taking up to 20 ISBNs at once.
+isbn.io runs a Streamable HTTP MCP server at `https://isbn.io/mcp`, exposing one read-only tool, `lookup_isbn`. It works with no account or key, and also supports signing in or passing an API key for higher limits.
 
-### Claude Code
+See the [MCP documentation](https://isbn.io/docs/mcp) for connecting Claude, ChatGPT and other clients.
 
-```bash
-claude mcp add --transport http isbnio https://isbn.io/mcp
-```
+## Data and licences
 
-### Claude Desktop and claude.ai
+Records are reconciled across open national, university and bibliographic catalogues worldwide, alongside live lookups for ISBNs not yet in the dumps and ISBN ranges from the International ISBN Agency. Each record keeps its sources' licences and names them per field; what isbn.io adds is under CC0.
 
-1. Open **Customize** > **Connectors**, then **+ Add** > **Add custom connector**.
-2. Name it `isbn.io`, enter `https://isbn.io/mcp`, and choose **Continue**.
-3. Leave authentication off and choose **Add**.
+See [Data](https://isbn.io/data) for every source, its licence and its date, [Stats](https://isbn.io/stats) for coverage figures, and [Pricing](https://isbn.io/pricing) for monthly SQLite and JSONL data files (free for non-commercial academic and library research).
 
-### ChatGPT
-
-1. Open **Settings** > **Apps** and add a custom MCP server.
-2. Name it `isbn.io`, enter `https://isbn.io/mcp`, with no authentication.
-
-## Sources
-
-Records are reconciled across open catalogues with per-field provenance and a confidence score:
-
-- Open Library (CC0)
-- Library of Congress (public domain)
-- Deutsche Nationalbibliothek (CC0)
-- Biblioteka Narodowa, Poland (CC0)
-- Live fallback lookups against national catalogues (DNB, BnF, LoC, LIBRIS, Open Library) for ISBNs not yet in the dumps
-- ISBN ranges from the International ISBN Agency
-
-Run by [Line of Flight B.V.](https://lineofflig.ht) in Amsterdam, alongside [Near Fine](https://nearfine.com).
+Run by [Line of Flight B.V.](https://lineofflig.ht) in Amsterdam.
