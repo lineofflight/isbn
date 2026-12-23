@@ -20,6 +20,7 @@ Single-ISBN lookups need no key or sign-up. JSON responses allow any origin (COR
 - `GET https://isbn.io/<isbn13>.json`: full JSON record ([example](https://isbn.io/9781567921236.json)).
 - `GET https://isbn.io/<isbn13>.json?claims=1`: includes every public source claim behind the edition ([example](https://isbn.io/9781567921236.json?claims=1)).
 - `GET https://isbn.io/lookup?isbn=a,b,c`: batch lookup with an API key (Pro, Bulk or free Research).
+- `GET https://isbn.io/search.json?q=<words>`: books by words of a title or an author's name, each an edition with its ISBN, with an API key (free or paid). A search counts as one lookup.
 - `GET https://isbn.io/<isbn13>.bib`, `.ris` and `.csl.json`: BibTeX, RIS and CSL-JSON citations.
 - `GET https://isbn.io/<isbn13>.svg`: Bookland EAN-13 barcode as SVG.
 
