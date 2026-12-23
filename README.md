@@ -7,7 +7,7 @@ This repository holds the public documentation, MCP configuration (`server.json`
 - [isbn.io](https://isbn.io)
 - [API](https://isbn.io/api) ([OpenAPI](https://isbn.io/openapi.json))
 - [MCP server](https://isbn.io/docs/mcp) (`https://isbn.io/mcp`)
-- [Data and sources](https://isbn.io/data)
+- [Sources](https://isbn.io/sources)
 - [Stats](https://isbn.io/stats)
 - [Guides](https://isbn.io/guides)
 - [Pricing](https://isbn.io/pricing)
@@ -20,7 +20,7 @@ Single-ISBN lookups need no key or sign-up. JSON responses allow any origin (COR
 - `GET https://isbn.io/<isbn13>.json`: full JSON record ([example](https://isbn.io/9781567921236.json)).
 - `GET https://isbn.io/<isbn13>.json?claims=1`: includes every public source claim behind the edition ([example](https://isbn.io/9781567921236.json?claims=1)).
 - `GET https://isbn.io/lookup?isbn=a,b,c`: batch lookup with an API key (Pro, Bulk or free Research).
-- `GET https://isbn.io/<isbn13>.bib` and `.ris`: BibTeX and RIS citations.
+- `GET https://isbn.io/<isbn13>.bib`, `.ris` and `.csl.json`: BibTeX, RIS and CSL-JSON citations.
 - `GET https://isbn.io/<isbn13>.svg`: Bookland EAN-13 barcode as SVG.
 
 Any ISBN-10 or hyphenated ISBN redirects (301) to `/<isbn13>`.
@@ -33,7 +33,7 @@ See the [API documentation](https://isbn.io/api) for rate limits, batch keys and
 
 ## MCP server
 
-isbn.io runs a Streamable HTTP MCP server at `https://isbn.io/mcp`, exposing one read-only tool, `lookup_isbn`. It works with no account or key, and also supports signing in or passing an API key for higher limits.
+isbn.io runs a Streamable HTTP MCP server at `https://isbn.io/mcp`, with two read-only tools: `search_books` finds a book's ISBN by title or author, and `lookup_isbn` looks one up. Anyone may list them; calling one takes a free isbn.io account (sign in on the connector) or an API key. A search counts as one lookup.
 
 See the [MCP documentation](https://isbn.io/docs/mcp) for connecting Claude, ChatGPT and other clients.
 
@@ -41,6 +41,6 @@ See the [MCP documentation](https://isbn.io/docs/mcp) for connecting Claude, Cha
 
 Records are reconciled across open national, university and bibliographic catalogues worldwide, alongside live lookups for ISBNs not yet in the dumps and ISBN ranges from the International ISBN Agency. Each record keeps its sources' licences and names them per field; what isbn.io adds is under CC0.
 
-See [Data](https://isbn.io/data) for every source, its licence and its date, [Stats](https://isbn.io/stats) for coverage figures, and [Pricing](https://isbn.io/pricing) for monthly SQLite and JSONL data files (free for non-commercial academic and library research).
+See [Sources](https://isbn.io/sources) for every source, its licence and its date, [Stats](https://isbn.io/stats) for coverage figures, and [Pricing](https://isbn.io/pricing) for monthly SQLite and JSONL data files, without the per-source claims (free for students and researchers).
 
 Run by [Line of Flight B.V.](https://lineofflig.ht) in Amsterdam.
